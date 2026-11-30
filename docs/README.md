@@ -16,7 +16,7 @@
 | [srs.md](./srs.md) | Специфікація вимог за ISO/IEC/IEEE 29148 |
 | [adr/](./adr/) | Журнал архітектурних рішень (ADR) |
 | [api/openapi.yaml](./api/openapi.yaml) | Контракт REST API у форматі OpenAPI 3.0 |
-| [uml/use-case-diagram.puml](./uml/use-case-diagram.puml) | Каркас моделі прецедентів для CASE-інструменту |
+| [uml/](./uml/) | Модель прецедентів: проєкт StarUML, інструкція побудови діаграми |
 | [3_implementation.md](./3_implementation.md) | Розділ 3. Реалізація, тестування, розгортання |
 | [4_conclusions.md](./4_conclusions.md) | Висновки |
 
