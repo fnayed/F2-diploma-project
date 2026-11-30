@@ -10,4 +10,5 @@ dist/
 .DS_Store
 .idea/
 .vscode/
-pkm-notion.md
+notion-import/
+notion-import.zip
