@@ -412,7 +412,7 @@ REST поверх HTTPS із форматом обміну JSON. Деталіз�
 
 **Вихідні дані:** `RiskIndex` — індекс ризику; `RiskLevel` — рівень класифікації.
 
-```
+```text
 Крок 1.  [Термінатор/Початок]
 Крок 2.  [Процес] RemainingHours := MAX(0, Task.estimate_hours - Task.spent_hours)
 Крок 3.  [Рішення] RemainingHours = 0 ?
@@ -497,7 +497,7 @@ graph TD
 
 **Вихідні дані:** `PaceFactor` — коефіцієнт темпу.
 
-```
+```text
 Крок 1.  [Термінатор/Початок]
 Крок 2.  [Процес] Ratios := [] ; i := 0
 Крок 3.  [Рішення] i < LENGTH(Completed) ?
@@ -544,7 +544,7 @@ graph TD
 **Вихідні дані:** `Plan[]` — масив днів із розподілом годин; `Unallocated` — обсяг
 нерозміщених годин.
 
-```
+```text
 Крок 1.  [Термінатор/Початок]
 Крок 2.  [Процес] Queue := SORT_BY(Tasks, deadline_at ASC, risk_index DESC)
 Крок 3.  [Процес] Unallocated := 0 ; d := 0
