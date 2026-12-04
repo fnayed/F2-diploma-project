@@ -1,0 +1,47 @@
+@startuml StudyRisk_UseCase
+' Каркас моделі прецедентів. Фінальна діаграма будується в StarUML
+' та експортується у use-case-diagram.png згідно з вимогами нормоконтролю.
+
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Студент" as Student
+actor "Планувальник\nCelery Beat" as Scheduler
+
+rectangle "StudyRisk" {
+    usecase "UC-01\nЗареєструвати прогрес\nвиконання завдання" as UC01
+    usecase "UC-02\nОтримати адаптивний\nплан робіт" as UC02
+    usecase "UC-03\nКерувати портфелем\nзавдань" as UC03
+    usecase "UC-04\nНалаштувати профіль\nдоступного часу" as UC04
+    usecase "UC-05\nІніціювати періодичний\nперерахунок" as UC05
+    usecase "UC-06\nОбчислити індекс\nризику" as UC06
+    usecase "UC-07\nНадіслати сповіщення\nпро критичний термін" as UC07
+
+    usecase "Створити завдання" as UC03a
+    usecase "Редагувати завдання" as UC03b
+    usecase "Видалити завдання" as UC03c
+}
+
+actor "Поштовий шлюз\nSMTP" as Smtp
+actor "Служба\nточного часу" as Ntp
+
+Student --> UC01
+Student --> UC02
+Student --> UC03
+Student --> UC04
+Scheduler --> UC05
+
+UC01 ..> UC06 : <<include>>
+UC02 ..> UC06 : <<include>>
+UC05 ..> UC06 : <<include>>
+UC07 ..> UC01 : <<extend>>
+UC07 ..> UC05 : <<extend>>
+
+UC03a --|> UC03
+UC03b --|> UC03
+UC03c --|> UC03
+
+UC07 --> Smtp
+UC06 --> Ntp
+
+@enduml

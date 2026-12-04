@@ -1,0 +1,457 @@
+{
+    "_type":  "Project",
+    "_id":  "AAAAAAGSR000000000001",
+    "name":  "StudyRisk",
+    "ownedElements":  [
+                          {
+                              "_type":  "UMLModel",
+                              "_id":  "AAAAAAGSR000000000002",
+                              "_parent":  {
+                                              "$ref":  "AAAAAAGSR000000000001"
+                                          },
+                              "name":  "StudyRisk Use Case Model",
+                              "ownedElements":  [
+                                                    {
+                                                        "_type":  "UMLActor",
+                                                        "_id":  "AAAAAAGSR000000000101",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "Студент",
+                                                        "documentation":  "Первинний актор. Веде навчальний портфель, фіксує прогрес виконання, споживає результати оцінювання ризику."
+                                                    },
+                                                    {
+                                                        "_type":  "UMLActor",
+                                                        "_id":  "AAAAAAGSR000000000102",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "Планувальник Celery Beat",
+                                                        "documentation":  "Первинний системний актор. Ініціює періодичний перерахунок індексів ризику за розкладом з інтервалом 15 хвилин."
+                                                    },
+                                                    {
+                                                        "_type":  "UMLActor",
+                                                        "_id":  "AAAAAAGSR000000000103",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "Поштовий шлюз SMTP",
+                                                        "documentation":  "Вторинний актор. Зовнішня система доставки сповіщень про критичні терміни."
+                                                    },
+                                                    {
+                                                        "_type":  "UMLActor",
+                                                        "_id":  "AAAAAAGSR000000000104",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "Служба точного часу",
+                                                        "documentation":  "Вторинний актор. Джерело еталонного часу для обчислення часових інтервалів."
+                                                    },
+                                                    {
+                                                        "_type":  "UMLUseCase",
+                                                        "_id":  "AAAAAAGSR000000000105",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "UC-01 Зареєструвати прогрес виконання завдання",
+                                                        "documentation":  "Користувач фіксує обсяг витраченого часу; система перераховує індекс ризику та зберігає знімок розрахунку."
+                                                    },
+                                                    {
+                                                        "_type":  "UMLUseCase",
+                                                        "_id":  "AAAAAAGSR000000000106",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "UC-02 Отримати адаптивний план робіт",
+                                                        "documentation":  "Система формує розподіл годин за днями горизонту планування в межах фонду доступного часу."
+                                                    },
+                                                    {
+                                                        "_type":  "UMLUseCase",
+                                                        "_id":  "AAAAAAGSR000000000107",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "UC-03 Керувати портфелем завдань",
+                                                        "documentation":  "Узагальнений прецедент ведення дисциплін, завдань та віх."
+                                                    },
+                                                    {
+                                                        "_type":  "UMLUseCase",
+                                                        "_id":  "AAAAAAGSR000000000108",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "UC-04 Налаштувати профіль доступного часу",
+                                                        "documentation":  "Задання тижневого профілю та винятків доступності."
+                                                    },
+                                                    {
+                                                        "_type":  "UMLUseCase",
+                                                        "_id":  "AAAAAAGSR000000000109",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "UC-05 Ініціювати періодичний перерахунок",
+                                                        "documentation":  "Фонове оновлення індексів ризику для всіх активних завдань."
+                                                    },
+                                                    {
+                                                        "_type":  "UMLUseCase",
+                                                        "_id":  "AAAAAAGSR000000000110",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "UC-06 Обчислити індекс ризику",
+                                                        "documentation":  "Обчислення відношення скоригованої залишкової трудомісткості до фонду доступного часу та класифікація за рівнями."
+                                                    },
+                                                    {
+                                                        "_type":  "UMLUseCase",
+                                                        "_id":  "AAAAAAGSR000000000111",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "UC-07 Надіслати сповіщення про критичний термін",
+                                                        "documentation":  "Надсилання повідомлення при переході завдання до рівня high або critical."
+                                                    },
+                                                    {
+                                                        "_type":  "UMLUseCase",
+                                                        "_id":  "AAAAAAGSR000000000112",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "Створити завдання",
+                                                        "documentation":  "Спеціалізація прецеденту UC-03."
+                                                    },
+                                                    {
+                                                        "_type":  "UMLUseCase",
+                                                        "_id":  "AAAAAAGSR000000000113",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "Редагувати завдання",
+                                                        "documentation":  "Спеціалізація прецеденту UC-03. Виконується з оптимістичним блокуванням."
+                                                    },
+                                                    {
+                                                        "_type":  "UMLUseCase",
+                                                        "_id":  "AAAAAAGSR000000000114",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "Видалити завдання",
+                                                        "documentation":  "Спеціалізація прецеденту UC-03."
+                                                    },
+                                                    {
+                                                        "_type":  "UMLAssociation",
+                                                        "_id":  "AAAAAAGSR000000000115",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "",
+                                                        "end1":  {
+                                                                     "_type":  "UMLAssociationEnd",
+                                                                     "_id":  "AAAAAAGSR000000000116",
+                                                                     "_parent":  {
+                                                                                     "$ref":  "AAAAAAGSR000000000115"
+                                                                                 },
+                                                                     "reference":  {
+                                                                                       "$ref":  "AAAAAAGSR000000000101"
+                                                                                   },
+                                                                     "navigable":  false
+                                                                 },
+                                                        "end2":  {
+                                                                     "_type":  "UMLAssociationEnd",
+                                                                     "_id":  "AAAAAAGSR000000000117",
+                                                                     "_parent":  {
+                                                                                     "$ref":  "AAAAAAGSR000000000115"
+                                                                                 },
+                                                                     "reference":  {
+                                                                                       "$ref":  "AAAAAAGSR000000000105"
+                                                                                   },
+                                                                     "navigable":  true
+                                                                 }
+                                                    },
+                                                    {
+                                                        "_type":  "UMLAssociation",
+                                                        "_id":  "AAAAAAGSR000000000118",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "",
+                                                        "end1":  {
+                                                                     "_type":  "UMLAssociationEnd",
+                                                                     "_id":  "AAAAAAGSR000000000119",
+                                                                     "_parent":  {
+                                                                                     "$ref":  "AAAAAAGSR000000000118"
+                                                                                 },
+                                                                     "reference":  {
+                                                                                       "$ref":  "AAAAAAGSR000000000101"
+                                                                                   },
+                                                                     "navigable":  false
+                                                                 },
+                                                        "end2":  {
+                                                                     "_type":  "UMLAssociationEnd",
+                                                                     "_id":  "AAAAAAGSR000000000120",
+                                                                     "_parent":  {
+                                                                                     "$ref":  "AAAAAAGSR000000000118"
+                                                                                 },
+                                                                     "reference":  {
+                                                                                       "$ref":  "AAAAAAGSR000000000106"
+                                                                                   },
+                                                                     "navigable":  true
+                                                                 }
+                                                    },
+                                                    {
+                                                        "_type":  "UMLAssociation",
+                                                        "_id":  "AAAAAAGSR000000000121",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "",
+                                                        "end1":  {
+                                                                     "_type":  "UMLAssociationEnd",
+                                                                     "_id":  "AAAAAAGSR000000000122",
+                                                                     "_parent":  {
+                                                                                     "$ref":  "AAAAAAGSR000000000121"
+                                                                                 },
+                                                                     "reference":  {
+                                                                                       "$ref":  "AAAAAAGSR000000000101"
+                                                                                   },
+                                                                     "navigable":  false
+                                                                 },
+                                                        "end2":  {
+                                                                     "_type":  "UMLAssociationEnd",
+                                                                     "_id":  "AAAAAAGSR000000000123",
+                                                                     "_parent":  {
+                                                                                     "$ref":  "AAAAAAGSR000000000121"
+                                                                                 },
+                                                                     "reference":  {
+                                                                                       "$ref":  "AAAAAAGSR000000000107"
+                                                                                   },
+                                                                     "navigable":  true
+                                                                 }
+                                                    },
+                                                    {
+                                                        "_type":  "UMLAssociation",
+                                                        "_id":  "AAAAAAGSR000000000124",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "",
+                                                        "end1":  {
+                                                                     "_type":  "UMLAssociationEnd",
+                                                                     "_id":  "AAAAAAGSR000000000125",
+                                                                     "_parent":  {
+                                                                                     "$ref":  "AAAAAAGSR000000000124"
+                                                                                 },
+                                                                     "reference":  {
+                                                                                       "$ref":  "AAAAAAGSR000000000101"
+                                                                                   },
+                                                                     "navigable":  false
+                                                                 },
+                                                        "end2":  {
+                                                                     "_type":  "UMLAssociationEnd",
+                                                                     "_id":  "AAAAAAGSR000000000126",
+                                                                     "_parent":  {
+                                                                                     "$ref":  "AAAAAAGSR000000000124"
+                                                                                 },
+                                                                     "reference":  {
+                                                                                       "$ref":  "AAAAAAGSR000000000108"
+                                                                                   },
+                                                                     "navigable":  true
+                                                                 }
+                                                    },
+                                                    {
+                                                        "_type":  "UMLAssociation",
+                                                        "_id":  "AAAAAAGSR000000000127",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "",
+                                                        "end1":  {
+                                                                     "_type":  "UMLAssociationEnd",
+                                                                     "_id":  "AAAAAAGSR000000000128",
+                                                                     "_parent":  {
+                                                                                     "$ref":  "AAAAAAGSR000000000127"
+                                                                                 },
+                                                                     "reference":  {
+                                                                                       "$ref":  "AAAAAAGSR000000000102"
+                                                                                   },
+                                                                     "navigable":  false
+                                                                 },
+                                                        "end2":  {
+                                                                     "_type":  "UMLAssociationEnd",
+                                                                     "_id":  "AAAAAAGSR000000000129",
+                                                                     "_parent":  {
+                                                                                     "$ref":  "AAAAAAGSR000000000127"
+                                                                                 },
+                                                                     "reference":  {
+                                                                                       "$ref":  "AAAAAAGSR000000000109"
+                                                                                   },
+                                                                     "navigable":  true
+                                                                 }
+                                                    },
+                                                    {
+                                                        "_type":  "UMLAssociation",
+                                                        "_id":  "AAAAAAGSR000000000130",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "",
+                                                        "end1":  {
+                                                                     "_type":  "UMLAssociationEnd",
+                                                                     "_id":  "AAAAAAGSR000000000131",
+                                                                     "_parent":  {
+                                                                                     "$ref":  "AAAAAAGSR000000000130"
+                                                                                 },
+                                                                     "reference":  {
+                                                                                       "$ref":  "AAAAAAGSR000000000111"
+                                                                                   },
+                                                                     "navigable":  false
+                                                                 },
+                                                        "end2":  {
+                                                                     "_type":  "UMLAssociationEnd",
+                                                                     "_id":  "AAAAAAGSR000000000132",
+                                                                     "_parent":  {
+                                                                                     "$ref":  "AAAAAAGSR000000000130"
+                                                                                 },
+                                                                     "reference":  {
+                                                                                       "$ref":  "AAAAAAGSR000000000103"
+                                                                                   },
+                                                                     "navigable":  true
+                                                                 }
+                                                    },
+                                                    {
+                                                        "_type":  "UMLAssociation",
+                                                        "_id":  "AAAAAAGSR000000000133",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "",
+                                                        "end1":  {
+                                                                     "_type":  "UMLAssociationEnd",
+                                                                     "_id":  "AAAAAAGSR000000000134",
+                                                                     "_parent":  {
+                                                                                     "$ref":  "AAAAAAGSR000000000133"
+                                                                                 },
+                                                                     "reference":  {
+                                                                                       "$ref":  "AAAAAAGSR000000000110"
+                                                                                   },
+                                                                     "navigable":  false
+                                                                 },
+                                                        "end2":  {
+                                                                     "_type":  "UMLAssociationEnd",
+                                                                     "_id":  "AAAAAAGSR000000000135",
+                                                                     "_parent":  {
+                                                                                     "$ref":  "AAAAAAGSR000000000133"
+                                                                                 },
+                                                                     "reference":  {
+                                                                                       "$ref":  "AAAAAAGSR000000000104"
+                                                                                   },
+                                                                     "navigable":  true
+                                                                 }
+                                                    },
+                                                    {
+                                                        "_type":  "UMLInclude",
+                                                        "_id":  "AAAAAAGSR000000000136",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000105"
+                                                                    },
+                                                        "source":  {
+                                                                       "$ref":  "AAAAAAGSR000000000105"
+                                                                   },
+                                                        "target":  {
+                                                                       "$ref":  "AAAAAAGSR000000000110"
+                                                                   }
+                                                    },
+                                                    {
+                                                        "_type":  "UMLInclude",
+                                                        "_id":  "AAAAAAGSR000000000137",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000106"
+                                                                    },
+                                                        "source":  {
+                                                                       "$ref":  "AAAAAAGSR000000000106"
+                                                                   },
+                                                        "target":  {
+                                                                       "$ref":  "AAAAAAGSR000000000110"
+                                                                   }
+                                                    },
+                                                    {
+                                                        "_type":  "UMLInclude",
+                                                        "_id":  "AAAAAAGSR000000000138",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000109"
+                                                                    },
+                                                        "source":  {
+                                                                       "$ref":  "AAAAAAGSR000000000109"
+                                                                   },
+                                                        "target":  {
+                                                                       "$ref":  "AAAAAAGSR000000000110"
+                                                                   }
+                                                    },
+                                                    {
+                                                        "_type":  "UMLExtend",
+                                                        "_id":  "AAAAAAGSR000000000139",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000111"
+                                                                    },
+                                                        "source":  {
+                                                                       "$ref":  "AAAAAAGSR000000000111"
+                                                                   },
+                                                        "target":  {
+                                                                       "$ref":  "AAAAAAGSR000000000105"
+                                                                   }
+                                                    },
+                                                    {
+                                                        "_type":  "UMLExtend",
+                                                        "_id":  "AAAAAAGSR000000000140",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000111"
+                                                                    },
+                                                        "source":  {
+                                                                       "$ref":  "AAAAAAGSR000000000111"
+                                                                   },
+                                                        "target":  {
+                                                                       "$ref":  "AAAAAAGSR000000000109"
+                                                                   }
+                                                    },
+                                                    {
+                                                        "_type":  "UMLGeneralization",
+                                                        "_id":  "AAAAAAGSR000000000141",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000112"
+                                                                    },
+                                                        "source":  {
+                                                                       "$ref":  "AAAAAAGSR000000000112"
+                                                                   },
+                                                        "target":  {
+                                                                       "$ref":  "AAAAAAGSR000000000107"
+                                                                   }
+                                                    },
+                                                    {
+                                                        "_type":  "UMLGeneralization",
+                                                        "_id":  "AAAAAAGSR000000000142",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000113"
+                                                                    },
+                                                        "source":  {
+                                                                       "$ref":  "AAAAAAGSR000000000113"
+                                                                   },
+                                                        "target":  {
+                                                                       "$ref":  "AAAAAAGSR000000000107"
+                                                                   }
+                                                    },
+                                                    {
+                                                        "_type":  "UMLGeneralization",
+                                                        "_id":  "AAAAAAGSR000000000143",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000114"
+                                                                    },
+                                                        "source":  {
+                                                                       "$ref":  "AAAAAAGSR000000000114"
+                                                                   },
+                                                        "target":  {
+                                                                       "$ref":  "AAAAAAGSR000000000107"
+                                                                   }
+                                                    }
+                                                ]
+                          }
+                      ]
+}
