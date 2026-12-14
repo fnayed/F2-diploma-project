@@ -17,19 +17,15 @@ Mermaid.js із застосуванням спеціалізованого си
 C4Context
     title Рівень 1. Діаграма контексту системи StudyRisk
 
-    Person(student, "Студент", "Веде навчальний портфель, фіксує прогрес виконання та споживає результати оцінювання ризику")
+    System_Ext(smtp, "Поштовий шлюз SMTP", "Доставка сповіщень")
+    Person(student, "Студент", "Веде портфель і фіксує прогрес")
+    System(studyrisk, "StudyRisk", "Планування навантаження та оцінювання ризику")
+    System_Ext(ntp, "Служба часу NTP", "Еталонний час")
 
-    System(studyrisk, "StudyRisk", "Система адаптивного планування навчального навантаження та оцінювання ризику зриву термінів")
-
-    System_Ext(smtp, "Поштовий шлюз SMTP", "Зовнішня служба доставки сповіщень про наближення критичних термінів")
-    System_Ext(ntp, "Служба точного часу NTP", "Зовнішнє джерело еталонного часу для обчислення часових інтервалів")
-
-    Rel(student, studyrisk, "Керує дисциплінами та завданнями, переглядає індекс ризику", "HTTPS / REST, JSON")
-    Rel(studyrisk, smtp, "Передає повідомлення про критичний термін", "SMTP over TLS, TCP 587")
+    Rel(student, studyrisk, "Керує завданнями", "HTTPS / REST")
+    Rel(studyrisk, smtp, "Передає сповіщення", "SMTP / 587")
     Rel(smtp, student, "Доставляє лист", "SMTP")
-    Rel(studyrisk, ntp, "Синхронізує системний час", "NTP, UDP 123")
-
-    UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
+    Rel(studyrisk, ntp, "Синхронізує час", "NTP / 123")
 ```
 
 **Опис вузлів діаграми контексту**
@@ -56,35 +52,33 @@ C4Context
 C4Container
     title Рівень 2. Діаграма контейнерів системи StudyRisk
 
-    Person(student, "Студент", "Первинний актор системи")
+    Person(student, "Студент", "Первинний актор")
 
     System_Boundary(studyrisk, "StudyRisk") {
-        Container(spa, "Web SPA", "Vue 3, TypeScript, Pinia, Vue Router, SCSS", "Відображає портфель завдань, індекси ризику та адаптивний план робіт")
-        Container(proxy, "Reverse Proxy", "Nginx", "Термінація TLS, роздача статичних ресурсів, обмеження розміру тіла запиту, політики CORS")
-        Container(api, "API Application", "Python 3.12, FastAPI, Uvicorn, Pydantic v2, SQLAlchemy 2.0", "Автентифікація, валідація, авторизація на рівні об'єктів, синхронні операції над портфелем, запис подій до Outbox")
-        Container(worker, "Async Workers", "Celery", "Перерахунок індексів ризику, калібрування коефіцієнта темпу, перебудова плану, читання Outbox, надсилання сповіщень")
-        Container(beat, "Scheduler", "Celery Beat", "Публікація періодичних задач перерахунку з інтервалом 15 хвилин")
-        ContainerDb(db, "PostgreSQL 16", "Реляційна СУБД", "Джерело істини: портфель, профіль часу, історія прогресу, знімки розрахунку, таблиця Outbox")
-        ContainerQueue(cache, "Redis 7", "In-memory сховище", "Кеш обчислених індексів, брокер черги Celery, лічильники Token Bucket, розподілені блокування")
-        Container(otel, "Observability", "OpenTelemetry Collector, Prometheus, Grafana", "Збір трас HTTP-запитів і задач Celery, метрики продуктивності та влучень у кеш")
+        Container(spa, "Web SPA", "Vue 3, TypeScript, Pinia", "Інтерфейс портфеля і ризику")
+        Container(proxy, "Reverse Proxy", "Nginx", "TLS, статика, CORS")
+        Container(api, "API Application", "Python 3.12, FastAPI", "Синхронні операції над портфелем")
+        Container(otel, "Observability", "OpenTelemetry, Prometheus", "Траси і метрики")
+        Container(worker, "Async Workers", "Celery", "Перерахунок ризику і сповіщення")
+        ContainerQueue(cache, "Redis 7", "In-memory сховище", "Кеш, брокер черги, лічильники")
+        Container(beat, "Scheduler", "Celery Beat", "Періодичні задачі")
+        ContainerDb(db, "PostgreSQL 16", "Реляційна СУБД", "Джерело істини і Outbox")
     }
 
-    System_Ext(smtp, "Поштовий шлюз SMTP", "Зовнішня служба доставки сповіщень")
+    System_Ext(smtp, "Поштовий шлюз SMTP", "Доставка сповіщень")
 
     Rel(student, proxy, "Відкриває застосунок", "HTTPS / TLS 1.3")
-    Rel(proxy, spa, "Віддає статичні ресурси", "HTTP/1.1")
-    Rel(spa, proxy, "Викликає прикладний інтерфейс", "REST / HTTPS, Authorization: Bearer JWT")
-    Rel(proxy, api, "Проксіює запити", "HTTP/1.1, REST / JSON")
-    Rel(api, db, "Читає та записує стан портфеля", "SQL / TCP 5432")
-    Rel(api, cache, "Читає кеш, інкрементує лічильники, публікує задачі", "RESP / TCP 6379")
-    Rel(beat, cache, "Ставить періодичну задачу перерахунку", "RESP / TCP 6379")
-    Rel(worker, cache, "Споживає задачі з черги", "RESP / TCP 6379")
-    Rel(worker, db, "Читає Outbox, записує знімки розрахунку", "SQL / TCP 5432")
-    Rel(worker, smtp, "Надсилає сповіщення про критичний термін", "SMTP over TLS / TCP 587")
-    Rel(api, otel, "Експортує траси та метрики", "OTLP / gRPC 4317")
-    Rel(worker, otel, "Експортує траси та метрики", "OTLP / gRPC 4317")
-
-    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
+    Rel(proxy, spa, "Віддає статику", "HTTP/1.1")
+    Rel(spa, proxy, "Викликає API", "REST / Bearer JWT")
+    Rel(proxy, api, "Проксіює запити", "REST / JSON")
+    Rel(api, cache, "Кеш і черга", "RESP / 6379")
+    Rel(beat, cache, "Ставить задачу", "RESP / 6379")
+    Rel(api, db, "Читає і пише", "SQL / 5432")
+    Rel(api, otel, "Телеметрія", "OTLP / 4317")
+    Rel(worker, otel, "Телеметрія", "OTLP / 4317")
+    Rel(worker, db, "Outbox і знімки", "SQL / 5432")
+    Rel(worker, cache, "Споживає задачі", "RESP / 6379")
+    Rel(worker, smtp, "Надсилає сповіщення", "SMTP / 587")
 ```
 
 **Опис контейнерів та трасування на вимоги**
@@ -130,63 +124,61 @@ C4Container
 
 ```mermaid
 C4Component
-    title Рівень 3. Діаграма компонентів модуля оцінювання ризику контейнера API Application
+    title Рівень 3. Діаграма компонентів модуля оцінювання ризику
 
-    Container(proxy, "Reverse Proxy", "Nginx", "Вхідна точка синхронного контуру")
-    ContainerQueue(queue, "Redis 7", "Черга Celery", "Джерело задач асинхронного перерахунку")
+    Container(proxy, "Reverse Proxy", "Nginx", "Вхідна точка")
+    ContainerQueue(queue, "Redis 7", "Черга Celery", "Джерело задач")
 
     Container_Boundary(api, "API Application: модуль оцінювання ризику") {
-        Component(rateGuard, "RateLimitGuard", "Middleware", "Token Bucket, 60 запитів за хвилину на користувача")
-        Component(authGuard, "AuthGuard", "Dependency", "Перевірка підпису HS256 та строку дії access-токена")
-        Component(ownGuard, "OwnershipGuard", "Dependency", "Перевірка належності ресурсу поточному користувачу")
-        Component(ctrl, "RiskController", "FastAPI APIRouter", "Маршрути оцінювання ризику та реєстрації прогресу")
-        Component(dto, "RiskSchemas", "Pydantic v2", "Валідація DTO, заборона масового присвоєння")
-        Component(errh, "GlobalErrorHandler", "Exception Middleware", "Перетворення доменних винятків у формат RFC 7807")
-        Component(appSvc, "RiskApplicationService", "Application Service", "Оркестрація сценарію розрахунку без бізнес-правил")
-        Component(riskCalc, "RiskCalculator", "Domain Service", "Обчислення індексу ризику та класифікація за рівнями")
-        Component(paceCalc, "PaceCalibrator", "Domain Service", "Медіана відхилень, згладжування, обмеження діапазону")
-        Component(budgetCalc, "TimeBudgetCalculator", "Domain Service", "Обчислення фонду доступного часу на інтервалі")
-        Component(planner, "SchedulePlanner", "Domain Service", "Розподіл залишкової трудомісткості за днями")
-        Component(policy, "RiskThresholdPolicy", "Strategy", "Порогові значення класифікації рівнів ризику")
-        Component(taskRepo, "TaskRepository", "SQLAlchemy Repository", "Доступ до завдань і віх")
-        Component(budgetRepo, "TimeBudgetRepository", "SQLAlchemy Repository", "Профіль доступного часу та винятки")
-        Component(snapRepo, "RiskSnapshotRepository", "SQLAlchemy Repository", "Запис знімків розрахунку")
-        Component(outbox, "OutboxWriter", "SQLAlchemy", "Реєстрація подій перерахунку в межах транзакції")
-        Component(uow, "UnitOfWork", "Session Scope", "Керування межами транзакції")
-        Component(cacheCli, "RiskCacheClient", "redis-py", "Читання та інвалідація кешу індексів")
-        Component(telemetry, "TelemetryDecorator", "OpenTelemetry", "Трасування викликів та експорт метрик")
+        Component(rateGuard, "RateLimitGuard", "Middleware", "Token Bucket")
+        Component(authGuard, "AuthGuard", "Dependency", "Перевірка JWT")
+        Component(ownGuard, "OwnershipGuard", "Dependency", "Власність ресурсу")
+        Component(ctrl, "RiskController", "FastAPI APIRouter", "Маршрути модуля")
+        Component(dto, "RiskSchemas", "Pydantic v2", "Валідація DTO")
+        Component(errh, "GlobalErrorHandler", "Exception Middleware", "Формат RFC 7807")
+        Component(appSvc, "RiskApplicationService", "Application Service", "Оркестрація сценарію")
+        Component(telemetry, "TelemetryDecorator", "OpenTelemetry", "Трасування викликів")
+        Component(riskCalc, "RiskCalculator", "Domain Service", "Індекс ризику")
+        Component(policy, "RiskThresholdPolicy", "Strategy", "Пороги рівнів")
+        Component(paceCalc, "PaceCalibrator", "Domain Service", "Коефіцієнт темпу")
+        Component(budgetCalc, "TimeBudgetCalculator", "Domain Service", "Фонд часу")
+        Component(planner, "SchedulePlanner", "Domain Service", "Розподіл годин")
+        Component(uow, "UnitOfWork", "Session Scope", "Межі транзакції")
+        Component(taskRepo, "TaskRepository", "SQLAlchemy Repository", "Завдання і віхи")
+        Component(budgetRepo, "TimeBudgetRepository", "SQLAlchemy Repository", "Профіль часу")
+        Component(snapRepo, "RiskSnapshotRepository", "SQLAlchemy Repository", "Знімки розрахунку")
+        Component(outbox, "OutboxWriter", "SQLAlchemy", "Події перерахунку")
+        Component(cacheCli, "RiskCacheClient", "redis-py", "Кеш індексів")
     }
 
     ContainerDb(db, "PostgreSQL 16", "Реляційна СУБД", "Джерело істини")
-    ContainerQueue(cache, "Redis 7", "Кеш", "Обчислені індекси ризику")
+    ContainerQueue(cache, "Redis 7", "Кеш", "Обчислені індекси")
 
-    Rel(proxy, rateGuard, "Передає HTTP-запит", "HTTP/1.1, JSON")
-    Rel(rateGuard, authGuard, "Передає керування після перевірки ліміту", "Виклик у межах процесу")
-    Rel(authGuard, ownGuard, "Передає контекст користувача", "Виклик у межах процесу")
-    Rel(ownGuard, ctrl, "Передає валідований запит", "Dependency Injection")
-    Rel(ctrl, dto, "Валідує тіло запиту та серіалізує відповідь", "Виклик схеми")
-    Rel(ctrl, appSvc, "Викликає сценарій розрахунку", "Інтерфейсний виклик, Dependency Injection")
-    Rel(ctrl, errh, "Передає доменний виняток", "Підняття винятку")
-    Rel(queue, appSvc, "Ініціює перерахунок за розкладом", "Повідомлення задачі Celery")
-    Rel(appSvc, riskCalc, "Передає вхідні величини розрахунку", "Інтерфейсний виклик")
-    Rel(appSvc, paceCalc, "Запитує коефіцієнт темпу", "Інтерфейсний виклик")
-    Rel(appSvc, budgetCalc, "Запитує фонд доступного часу", "Інтерфейсний виклик")
-    Rel(appSvc, planner, "Запитує розподіл годин", "Інтерфейсний виклик")
-    Rel(riskCalc, policy, "Отримує порогові значення", "Залежність від абстракції")
-    Rel(appSvc, taskRepo, "Читає та оновлює завдання", "Інтерфейс репозиторію, Dependency Inversion")
-    Rel(appSvc, budgetRepo, "Читає профіль часу та винятки", "Інтерфейс репозиторію")
-    Rel(appSvc, snapRepo, "Зберігає знімок розрахунку", "Інтерфейс репозиторію")
-    Rel(appSvc, outbox, "Реєструє подію перерахунку", "Виклик у межах транзакції")
-    Rel(appSvc, uow, "Відкриває та фіксує транзакцію", "Контекстний менеджер")
-    Rel(appSvc, cacheCli, "Читає та інвалідує кеш", "Інтерфейсний виклик")
-    Rel(appSvc, telemetry, "Декорує виклик трасуванням", "Декоратор")
+    Rel(proxy, rateGuard, "Передає запит", "HTTP/1.1")
+    Rel(rateGuard, authGuard, "Передає керування", "Виклик")
+    Rel(authGuard, ownGuard, "Передає контекст", "Виклик")
+    Rel(ownGuard, ctrl, "Передає запит", "DI")
+    Rel(ctrl, dto, "Валідує тіло", "Схема")
+    Rel(ctrl, errh, "Передає виняток", "Raise")
+    Rel(ctrl, appSvc, "Викликає сценарій", "DI")
+    Rel(appSvc, telemetry, "Декорує виклик", "Декоратор")
+    Rel(appSvc, riskCalc, "Передає величини", "Інтерфейс")
+    Rel(riskCalc, policy, "Отримує пороги", "Абстракція")
+    Rel(appSvc, paceCalc, "Запитує темп", "Інтерфейс")
+    Rel(appSvc, budgetCalc, "Запитує фонд", "Інтерфейс")
+    Rel(appSvc, planner, "Запитує розподіл", "Інтерфейс")
+    Rel(appSvc, uow, "Фіксує транзакцію", "Контекст")
+    Rel(appSvc, taskRepo, "Читає завдання", "Репозиторій")
+    Rel(appSvc, budgetRepo, "Читає профіль", "Репозиторій")
+    Rel(appSvc, snapRepo, "Зберігає знімок", "Репозиторій")
+    Rel(appSvc, outbox, "Реєструє подію", "Транзакція")
+    Rel(appSvc, cacheCli, "Інвалідує кеш", "Інтерфейс")
     Rel(taskRepo, db, "Виконує запити", "SQL / TCP 5432")
     Rel(budgetRepo, db, "Виконує запити", "SQL / TCP 5432")
     Rel(snapRepo, db, "Виконує запити", "SQL / TCP 5432")
     Rel(outbox, db, "Записує подію", "SQL / TCP 5432")
-    Rel(cacheCli, cache, "Читає та видаляє ключі", "RESP / TCP 6379")
-
-    UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="1")
+    Rel(cacheCli, cache, "Читає і видаляє", "RESP / TCP 6379")
+    Rel(queue, appSvc, "Задача", "Celery")
 ```
 
 **Опис компонентів**
