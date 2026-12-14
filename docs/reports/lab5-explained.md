@@ -230,7 +230,7 @@ RateLimitGuard → AuthGuard → OwnershipGuard → RiskController
 На практиці це відносні посилання в таблицях під діаграмами:
 
 ```markdown
-| API Application | ... | SRS-FUN-01 — SRS-FUN-10, [SRS-NFR-SEC-01](./srs.md#...) |
+| API Application | ... | SRS-FUN-01 — SRS-FUN-10, посилання виду [SRS-NFR-SEC-01](srs.md#srs-nfr-sec-01) |
 ```
 
 **Навіщо.** Під час захисту викладач може ткнути в будь-який контейнер і запитати:
