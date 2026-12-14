@@ -17,6 +17,7 @@
 | [adr/](./adr/) | Журнал архітектурних рішень (ADR) |
 | [api/openapi.yaml](./api/openapi.yaml) | Контракт REST API у форматі OpenAPI 3.0 |
 | [uml/](./uml/) | Модель прецедентів: проєкт StarUML, інструкція побудови діаграми |
+| [reports/](./reports/) | Звіти та пояснення до лабораторних робіт |
 | [3_implementation.md](./3_implementation.md) | Розділ 3. Реалізація, тестування, розгортання |
 | [4_conclusions.md](./4_conclusions.md) | Висновки |
 

@@ -2,153 +2,191 @@
 
 ## 2.1. Контекстне та контейнерне моделювання системи (C4 Model)
 
+Моделювання виконано за принципом Diagrams-as-Code засобами декларативної розмітки
+Mermaid.js із застосуванням спеціалізованого синтаксису C4, що реалізує нотацію
+Саймона Брауна: `C4Context` для рівня 1, `C4Container` для рівня 2 та `C4Component`
+для рівня 3. Елементи оголошуються ключовими словами нотації — `Person` для акторів,
+`System` для розроблюваної системи, `System_Ext` для зовнішніх систем, `Container`,
+`ContainerDb` і `ContainerQueue` для одиниць розгортання, `Component` для внутрішніх
+елементів коду. Зв'язки оголошуються конструкцією `Rel`, четвертий аргумент якої
+фіксує протокол взаємодії.
+
 ### 2.1.1. Діаграма контексту системи (C4 Level 1)
 
 ```mermaid
-graph TB
-    student["Студент<br/>(Person)<br/>Веде навчальний портфель,<br/>фіксує прогрес виконання"]
-    system["StudyRisk<br/>(Software System)<br/>Планування навантаження<br/>та оцінювання ризику зриву термінів"]
-    smtp["Поштовий шлюз SMTP<br/>(External System)<br/>Доставка сповіщень"]
-    ntp["Служба точного часу<br/>(External System)<br/>Синхронізація системного часу"]
+C4Context
+    title Рівень 1. Діаграма контексту системи StudyRisk
 
-    student -->|"Керує завданнями, переглядає індекси ризику<br/>HTTPS / REST, JSON"| system
-    system -->|"Надсилає сповіщення про критичні терміни<br/>SMTP over TLS, порт 587"| smtp
-    smtp -->|"Доставляє лист<br/>SMTP"| student
-    system -->|"Запитує еталонний час<br/>NTP / UDP 123"| ntp
+    Person(student, "Студент", "Веде навчальний портфель, фіксує прогрес виконання та споживає результати оцінювання ризику")
+
+    System(studyrisk, "StudyRisk", "Система адаптивного планування навчального навантаження та оцінювання ризику зриву термінів")
+
+    System_Ext(smtp, "Поштовий шлюз SMTP", "Зовнішня служба доставки сповіщень про наближення критичних термінів")
+    System_Ext(ntp, "Служба точного часу NTP", "Зовнішнє джерело еталонного часу для обчислення часових інтервалів")
+
+    Rel(student, studyrisk, "Керує дисциплінами та завданнями, переглядає індекс ризику", "HTTPS / REST, JSON")
+    Rel(studyrisk, smtp, "Передає повідомлення про критичний термін", "SMTP over TLS, TCP 587")
+    Rel(smtp, student, "Доставляє лист", "SMTP")
+    Rel(studyrisk, ntp, "Синхронізує системний час", "NTP, UDP 123")
+
+    UpdateLayoutConfig($c4ShapeInRow="2", $c4BoundaryInRow="1")
 ```
 
 **Опис вузлів діаграми контексту**
 
-| Вузол | Тип | Призначення |
+| Вузол | Елемент нотації | Призначення |
 | --- | --- | --- |
-| Студент | Person | Первинний актор. Веде перелік дисциплін і завдань, задає профіль доступного часу, фіксує прогрес, споживає результати розрахунку ризику. |
-| StudyRisk | Software System | Розроблювана система. Реалізує вимоги [SRS-FUN-01](./srs.md#2-functional-requirements) — SRS-FUN-24. |
-| Поштовий шлюз SMTP | External System | Зовнішня інфраструктурна послуга доставки сповіщень, реалізує канал для [SRS-FUN-21](./srs.md#2-functional-requirements). |
-| Служба точного часу | External System | Забезпечує коректність обчислення часових інтервалів, від якої залежить достовірність індексу ризику. |
+| Студент | `Person` | Первинний актор. Веде перелік дисциплін і завдань, задає профіль доступного часу, фіксує прогрес, споживає результати розрахунку ризику. Реалізує сценарії [SRS-FUN-03](./srs.md#2-functional-requirements) — SRS-FUN-06. |
+| StudyRisk | `System` | Розроблювана система. Межі визначено в блоці System Context файлу [srs.md](./srs.md#1-system-context). |
+| Поштовий шлюз SMTP | `System_Ext` | Зовнішня інфраструктурна послуга. Реалізує канал доставки для [SRS-FUN-21](./srs.md#2-functional-requirements). |
+| Служба точного часу NTP | `System_Ext` | Зовнішнє джерело часу. Достовірність індексу ризику залежить від коректності системного часу, оскільки алгоритм підрозділу 2.6.1 обчислює інтервал до терміну. |
+
+**Опис зв'язків**
+
+| Напрям | Протокол | Призначення |
+| --- | --- | --- |
+| Студент → StudyRisk | HTTPS / REST, JSON | Синхронні операції над портфелем та читання індексів ризику |
+| StudyRisk → SMTP | SMTP over TLS, TCP 587 | Асинхронне надсилання сповіщень воркером Celery |
+| SMTP → Студент | SMTP | Доставка листа кінцевому отримувачу |
+| StudyRisk → NTP | NTP, UDP 123 | Синхронізація системного часу хоста |
 
 ### 2.1.2. Діаграма контейнерів (C4 Level 2)
 
 ```mermaid
-graph TB
-    student["Студент<br/>(Person)"]
+C4Container
+    title Рівень 2. Діаграма контейнерів системи StudyRisk
 
-    subgraph boundary["StudyRisk — межі системи"]
-        spa["Web SPA<br/>(Container: Vue 3, TypeScript, Pinia)<br/>Клієнтський інтерфейс"]
-        proxy["Reverse Proxy<br/>(Container: Nginx)<br/>Термінація TLS, статика,<br/>обмеження розміру тіла запиту"]
-        api["API Application<br/>(Container: Python 3.12, FastAPI, Uvicorn)<br/>Обслуговування HTTP-запитів,<br/>автентифікація, валідація"]
-        worker["Async Workers<br/>(Container: Celery)<br/>Перерахунок індексів ризику,<br/>публікація подій, сповіщення"]
-        beat["Scheduler<br/>(Container: Celery Beat)<br/>Періодичний запуск задач"]
-        db[("PostgreSQL 16<br/>(Container: Database)<br/>Джерело істини, Outbox")]
-        cache[("Redis 7<br/>(Container: Cache / Broker)<br/>Кеш індексів, черга задач,<br/>розподілені блокування")]
-        otel["Observability<br/>(Container: OpenTelemetry Collector,<br/>Prometheus, Grafana)"]
-    end
+    Person(student, "Студент", "Первинний актор системи")
 
-    smtp["Поштовий шлюз SMTP<br/>(External System)"]
+    System_Boundary(studyrisk, "StudyRisk") {
+        Container(spa, "Web SPA", "Vue 3, TypeScript, Pinia, Vue Router, SCSS", "Відображає портфель завдань, індекси ризику та адаптивний план робіт")
+        Container(proxy, "Reverse Proxy", "Nginx", "Термінація TLS, роздача статичних ресурсів, обмеження розміру тіла запиту, політики CORS")
+        Container(api, "API Application", "Python 3.12, FastAPI, Uvicorn, Pydantic v2, SQLAlchemy 2.0", "Автентифікація, валідація, авторизація на рівні об'єктів, синхронні операції над портфелем, запис подій до Outbox")
+        Container(worker, "Async Workers", "Celery", "Перерахунок індексів ризику, калібрування коефіцієнта темпу, перебудова плану, читання Outbox, надсилання сповіщень")
+        Container(beat, "Scheduler", "Celery Beat", "Публікація періодичних задач перерахунку з інтервалом 15 хвилин")
+        ContainerDb(db, "PostgreSQL 16", "Реляційна СУБД", "Джерело істини: портфель, профіль часу, історія прогресу, знімки розрахунку, таблиця Outbox")
+        ContainerQueue(cache, "Redis 7", "In-memory сховище", "Кеш обчислених індексів, брокер черги Celery, лічильники Token Bucket, розподілені блокування")
+        Container(otel, "Observability", "OpenTelemetry Collector, Prometheus, Grafana", "Збір трас HTTP-запитів і задач Celery, метрики продуктивності та влучень у кеш")
+    }
 
-    student -->|"HTTPS / TLS 1.3"| proxy
-    proxy -->|"HTTP/1.1, proxy_pass"| spa
-    proxy -->|"HTTP/1.1, REST + JSON,<br/>Bearer JWT"| api
-    spa -->|"REST / HTTPS, JSON,<br/>Authorization: Bearer"| proxy
-    api -->|"SQL / TCP 5432,<br/>пул з'єднань SQLAlchemy"| db
-    api -->|"RESP / TCP 6379,<br/>читання кешу, Token Bucket"| cache
-    api -->|"Публікація задачі<br/>RESP / TCP 6379"| cache
-    beat -->|"Постановка періодичної задачі<br/>RESP / TCP 6379"| cache
-    worker -->|"Споживання задачі<br/>RESP / TCP 6379"| cache
-    worker -->|"SQL / TCP 5432,<br/>читання Outbox, запис знімків"| db
-    worker -->|"SMTP over TLS / TCP 587"| smtp
-    api -->|"OTLP / gRPC 4317"| otel
-    worker -->|"OTLP / gRPC 4317"| otel
+    System_Ext(smtp, "Поштовий шлюз SMTP", "Зовнішня служба доставки сповіщень")
+
+    Rel(student, proxy, "Відкриває застосунок", "HTTPS / TLS 1.3")
+    Rel(proxy, spa, "Віддає статичні ресурси", "HTTP/1.1")
+    Rel(spa, proxy, "Викликає прикладний інтерфейс", "REST / HTTPS, Authorization: Bearer JWT")
+    Rel(proxy, api, "Проксіює запити", "HTTP/1.1, REST / JSON")
+    Rel(api, db, "Читає та записує стан портфеля", "SQL / TCP 5432")
+    Rel(api, cache, "Читає кеш, інкрементує лічильники, публікує задачі", "RESP / TCP 6379")
+    Rel(beat, cache, "Ставить періодичну задачу перерахунку", "RESP / TCP 6379")
+    Rel(worker, cache, "Споживає задачі з черги", "RESP / TCP 6379")
+    Rel(worker, db, "Читає Outbox, записує знімки розрахунку", "SQL / TCP 5432")
+    Rel(worker, smtp, "Надсилає сповіщення про критичний термін", "SMTP over TLS / TCP 587")
+    Rel(api, otel, "Експортує траси та метрики", "OTLP / gRPC 4317")
+    Rel(worker, otel, "Експортує траси та метрики", "OTLP / gRPC 4317")
+
+    UpdateLayoutConfig($c4ShapeInRow="3", $c4BoundaryInRow="1")
 ```
 
-**Опис контейнерів**
+**Опис контейнерів та трасування на вимоги**
 
-| Контейнер | Технологія | Призначення | Трасування на вимоги |
+| Контейнер | Елемент нотації | Технологія | Трасування на вимоги |
 | --- | --- | --- | --- |
-| Web SPA | Vue 3, TypeScript, Pinia, Vue Router, SCSS | Відображення портфеля завдань, індексів ризику та плану робіт; надсилання команд через REST. | SRS-FUN-03 – SRS-FUN-06 |
-| Reverse Proxy | Nginx | Термінація TLS, роздача статичних ресурсів, обмеження розміру тіла запиту, політики CORS. | SRS-NFR-SEC-03 |
-| API Application | Python 3.12, FastAPI, Uvicorn, Pydantic v2, SQLAlchemy 2.0 | Автентифікація, валідація вхідних даних, авторизація на рівні об'єктів, синхронні операції над портфелем, публікація подій до Outbox. | SRS-FUN-01 – SRS-FUN-10, SRS-FUN-19, SRS-NFR-SEC-01 – SRS-NFR-SEC-05 |
-| Async Workers | Celery | Перерахунок індексів ризику, калібрування коефіцієнта темпу, перебудова плану, читання Outbox та надсилання сповіщень. | SRS-FUN-11 – SRS-FUN-18, SRS-FUN-20 – SRS-FUN-22 |
-| Scheduler | Celery Beat | Постановка періодичних задач перерахунку з інтервалом 15 хвилин. | SRS-FUN-20 |
-| PostgreSQL 16 | СУБД | Джерело істини: портфель, профіль часу, історія прогресу, знімки розрахунку, таблиця Outbox. | SRS-FUN-22, SRS-NFR-REL-01, SRS-NFR-REL-04 |
-| Redis 7 | In-memory сховище | Кеш обчислених індексів ризику, брокер черги Celery, лічильники Token Bucket, розподілені блокування перерахунку. | SRS-NFR-PERF-04, SRS-NFR-SEC-03 |
-| Observability | OpenTelemetry Collector, Prometheus, Grafana | Збір трас HTTP-запитів і задач Celery, метрик продуктивності та влучень у кеш. | SRS-NFR-OBS-01 |
+| Web SPA | `Container` | Vue 3, TypeScript, Pinia, Vue Router, SCSS | [SRS-FUN-03](./srs.md#2-functional-requirements) — SRS-FUN-06 |
+| Reverse Proxy | `Container` | Nginx | [SRS-NFR-SEC-03](./srs.md#3-non-functional-requirements) |
+| API Application | `Container` | Python 3.12, FastAPI, Uvicorn, Pydantic v2, SQLAlchemy 2.0 | SRS-FUN-01 — SRS-FUN-10, SRS-FUN-19, SRS-NFR-SEC-01 — SRS-NFR-SEC-05 |
+| Async Workers | `Container` | Celery | SRS-FUN-11 — SRS-FUN-18, SRS-FUN-20 — SRS-FUN-22 |
+| Scheduler | `Container` | Celery Beat | SRS-FUN-20 |
+| PostgreSQL 16 | `ContainerDb` | Реляційна СУБД | SRS-FUN-22, SRS-NFR-REL-01, SRS-NFR-REL-04 |
+| Redis 7 | `ContainerQueue` | In-memory сховище | SRS-NFR-PERF-04, SRS-NFR-SEC-03 |
+| Observability | `Container` | OpenTelemetry Collector, Prometheus, Grafana | SRS-NFR-OBS-01 |
 
-Вибір модульно-монолітної структури з винесеним у окремий процес розгортання асинхронним
-контуром обґрунтовано в документі [ADR-001](./adr/0001-choice-of-technology.md).
+**Опис зв'язків із протоколами**
+
+| Напрям | Протокол і порт | Призначення |
+| --- | --- | --- |
+| Студент → Reverse Proxy | HTTPS / TLS 1.3 | Вхідна точка системи |
+| Reverse Proxy → Web SPA | HTTP/1.1 | Роздача зібраного клієнтського застосунку |
+| Web SPA → Reverse Proxy | REST / HTTPS, Bearer JWT | Виклики прикладного інтерфейсу |
+| Reverse Proxy → API Application | HTTP/1.1, REST / JSON | Проксіювання у внутрішню мережу Docker |
+| API Application → PostgreSQL | SQL / TCP 5432 | Пул з'єднань SQLAlchemy розміром 20 |
+| API Application → Redis | RESP / TCP 6379 | Кеш, Token Bucket, публікація задач |
+| Scheduler → Redis | RESP / TCP 6379 | Постановка періодичної задачі |
+| Async Workers → Redis | RESP / TCP 6379 | Споживання задач |
+| Async Workers → PostgreSQL | SQL / TCP 5432 | Читання Outbox, запис знімків |
+| Async Workers → SMTP | SMTP over TLS / TCP 587 | Доставка сповіщень |
+| API Application → Observability | OTLP / gRPC 4317 | Експорт трас і метрик |
+| Async Workers → Observability | OTLP / gRPC 4317 | Експорт трас і метрик |
+
+Вибір модульно-монолітної структури з винесеним у окремий процес розгортання
+асинхронним контуром обґрунтовано в документі
+[ADR-001](./adr/0001-choice-of-technology.md).
 
 ## 2.2. Компонентне моделювання критичного сервісу системи (C4 Level 3)
 
-Для декомпозиції обрано контейнер **API Application** у частині модуля оцінювання ризику,
-оскільки саме він містить основне обчислювальне навантаження системи та реалізує вимоги
-SRS-FUN-11 – SRS-FUN-18.
+Для декомпозиції обрано контейнер **API Application** у частині модуля оцінювання
+ризику, оскільки саме він містить основне обчислювальне навантаження системи
+та реалізує вимоги SRS-FUN-11 — SRS-FUN-18. Внутрішні елементи оголошено ключовим
+словом `Component` у межах `Container_Boundary`.
 
 ```mermaid
-graph TB
-    proxyIn["Reverse Proxy<br/>(Container)"]
-    queueIn["Redis Queue<br/>(Container)"]
+C4Component
+    title Рівень 3. Діаграма компонентів модуля оцінювання ризику контейнера API Application
 
-    subgraph app["API Application — компоненти модуля оцінювання ризику"]
-        subgraph inbound["Inbound Layer"]
-            ctrl["RiskController<br/>(FastAPI APIRouter)<br/>Маршрути /api/v1/tasks/{id}/risk"]
-            authGuard["AuthGuard<br/>(Dependency)<br/>Перевірка підпису та строку дії JWT"]
-            ownGuard["OwnershipGuard<br/>(Dependency)<br/>Перевірка належності ресурсу користувачу"]
-            rateGuard["RateLimitGuard<br/>(Middleware)<br/>Token Bucket, 60 запитів/хв"]
-            dto["RiskRequestSchema / RiskResponseSchema<br/>(Pydantic v2)<br/>Валідація та серіалізація"]
-            errHandler["GlobalErrorHandler<br/>(Exception Middleware)<br/>Перетворення винятків у RFC 7807"]
-        end
+    Container(proxy, "Reverse Proxy", "Nginx", "Вхідна точка синхронного контуру")
+    ContainerQueue(queue, "Redis 7", "Черга Celery", "Джерело задач асинхронного перерахунку")
 
-        subgraph core["Core Layer — доменне ядро (без залежностей від фреймворку)"]
-            riskCalc["RiskCalculator<br/>(Domain Service)<br/>Обчислення індексу та рівня ризику"]
-            paceCalc["PaceCalibrator<br/>(Domain Service)<br/>Медіана відхилень, згладжування"]
-            budgetCalc["TimeBudgetCalculator<br/>(Domain Service)<br/>Фонд часу на інтервалі"]
-            planner["SchedulePlanner<br/>(Domain Service)<br/>Розподіл годин за днями"]
-            policy["RiskThresholdPolicy<br/>(Strategy)<br/>Порогові значення класифікації"]
-        end
+    Container_Boundary(api, "API Application: модуль оцінювання ризику") {
+        Component(rateGuard, "RateLimitGuard", "Middleware", "Token Bucket, 60 запитів за хвилину на користувача")
+        Component(authGuard, "AuthGuard", "Dependency", "Перевірка підпису HS256 та строку дії access-токена")
+        Component(ownGuard, "OwnershipGuard", "Dependency", "Перевірка належності ресурсу поточному користувачу")
+        Component(ctrl, "RiskController", "FastAPI APIRouter", "Маршрути оцінювання ризику та реєстрації прогресу")
+        Component(dto, "RiskSchemas", "Pydantic v2", "Валідація DTO, заборона масового присвоєння")
+        Component(errh, "GlobalErrorHandler", "Exception Middleware", "Перетворення доменних винятків у формат RFC 7807")
+        Component(appSvc, "RiskApplicationService", "Application Service", "Оркестрація сценарію розрахунку без бізнес-правил")
+        Component(riskCalc, "RiskCalculator", "Domain Service", "Обчислення індексу ризику та класифікація за рівнями")
+        Component(paceCalc, "PaceCalibrator", "Domain Service", "Медіана відхилень, згладжування, обмеження діапазону")
+        Component(budgetCalc, "TimeBudgetCalculator", "Domain Service", "Обчислення фонду доступного часу на інтервалі")
+        Component(planner, "SchedulePlanner", "Domain Service", "Розподіл залишкової трудомісткості за днями")
+        Component(policy, "RiskThresholdPolicy", "Strategy", "Порогові значення класифікації рівнів ризику")
+        Component(taskRepo, "TaskRepository", "SQLAlchemy Repository", "Доступ до завдань і віх")
+        Component(budgetRepo, "TimeBudgetRepository", "SQLAlchemy Repository", "Профіль доступного часу та винятки")
+        Component(snapRepo, "RiskSnapshotRepository", "SQLAlchemy Repository", "Запис знімків розрахунку")
+        Component(outbox, "OutboxWriter", "SQLAlchemy", "Реєстрація подій перерахунку в межах транзакції")
+        Component(uow, "UnitOfWork", "Session Scope", "Керування межами транзакції")
+        Component(cacheCli, "RiskCacheClient", "redis-py", "Читання та інвалідація кешу індексів")
+        Component(telemetry, "TelemetryDecorator", "OpenTelemetry", "Трасування викликів та експорт метрик")
+    }
 
-        subgraph outbound["Outbound Layer"]
-            taskRepo["TaskRepository<br/>(SQLAlchemy)<br/>Доступ до завдань і віх"]
-            budgetRepo["TimeBudgetRepository<br/>(SQLAlchemy)<br/>Профіль часу та винятки"]
-            snapRepo["RiskSnapshotRepository<br/>(SQLAlchemy)<br/>Запис знімків розрахунку"]
-            outbox["OutboxWriter<br/>(SQLAlchemy)<br/>Реєстрація подій перерахунку"]
-            uow["UnitOfWork<br/>(Session Scope)<br/>Межі транзакції"]
-            cacheClient["RiskCacheClient<br/>(redis-py)<br/>Читання та інвалідація кешу"]
-        end
+    ContainerDb(db, "PostgreSQL 16", "Реляційна СУБД", "Джерело істини")
+    ContainerQueue(cache, "Redis 7", "Кеш", "Обчислені індекси ризику")
 
-        appSvc["RiskApplicationService<br/>(Use Case / Orchestrator)<br/>Координація сценарію розрахунку"]
-        telemetry["TelemetryDecorator<br/>(OpenTelemetry)<br/>Трасування та метрики"]
-    end
+    Rel(proxy, rateGuard, "Передає HTTP-запит", "HTTP/1.1, JSON")
+    Rel(rateGuard, authGuard, "Передає керування після перевірки ліміту", "Виклик у межах процесу")
+    Rel(authGuard, ownGuard, "Передає контекст користувача", "Виклик у межах процесу")
+    Rel(ownGuard, ctrl, "Передає валідований запит", "Dependency Injection")
+    Rel(ctrl, dto, "Валідує тіло запиту та серіалізує відповідь", "Виклик схеми")
+    Rel(ctrl, appSvc, "Викликає сценарій розрахунку", "Інтерфейсний виклик, Dependency Injection")
+    Rel(ctrl, errh, "Передає доменний виняток", "Підняття винятку")
+    Rel(queue, appSvc, "Ініціює перерахунок за розкладом", "Повідомлення задачі Celery")
+    Rel(appSvc, riskCalc, "Передає вхідні величини розрахунку", "Інтерфейсний виклик")
+    Rel(appSvc, paceCalc, "Запитує коефіцієнт темпу", "Інтерфейсний виклик")
+    Rel(appSvc, budgetCalc, "Запитує фонд доступного часу", "Інтерфейсний виклик")
+    Rel(appSvc, planner, "Запитує розподіл годин", "Інтерфейсний виклик")
+    Rel(riskCalc, policy, "Отримує порогові значення", "Залежність від абстракції")
+    Rel(appSvc, taskRepo, "Читає та оновлює завдання", "Інтерфейс репозиторію, Dependency Inversion")
+    Rel(appSvc, budgetRepo, "Читає профіль часу та винятки", "Інтерфейс репозиторію")
+    Rel(appSvc, snapRepo, "Зберігає знімок розрахунку", "Інтерфейс репозиторію")
+    Rel(appSvc, outbox, "Реєструє подію перерахунку", "Виклик у межах транзакції")
+    Rel(appSvc, uow, "Відкриває та фіксує транзакцію", "Контекстний менеджер")
+    Rel(appSvc, cacheCli, "Читає та інвалідує кеш", "Інтерфейсний виклик")
+    Rel(appSvc, telemetry, "Декорує виклик трасуванням", "Декоратор")
+    Rel(taskRepo, db, "Виконує запити", "SQL / TCP 5432")
+    Rel(budgetRepo, db, "Виконує запити", "SQL / TCP 5432")
+    Rel(snapRepo, db, "Виконує запити", "SQL / TCP 5432")
+    Rel(outbox, db, "Записує подію", "SQL / TCP 5432")
+    Rel(cacheCli, cache, "Читає та видаляє ключі", "RESP / TCP 6379")
 
-    dbOut[("PostgreSQL")]
-    cacheOut[("Redis")]
-
-    proxyIn -->|"HTTP / JSON"| rateGuard
-    rateGuard -->|"виклик наступного middleware"| authGuard
-    authGuard -->|"контекст користувача"| ownGuard
-    ownGuard -->|"валідований запит"| ctrl
-    ctrl -->|"валідація схемою"| dto
-    ctrl -->|"виклик через інтерфейс, DI"| appSvc
-    ctrl -.->|"виняток домену"| errHandler
-
-    appSvc -->|"інтерфейсний виклик"| riskCalc
-    appSvc -->|"інтерфейсний виклик"| paceCalc
-    appSvc -->|"інтерфейсний виклик"| budgetCalc
-    appSvc -->|"інтерфейсний виклик"| planner
-    riskCalc -->|"залежність від абстракції"| policy
-
-    appSvc -->|"інтерфейс репозиторію, DI"| taskRepo
-    appSvc -->|"інтерфейс репозиторію, DI"| budgetRepo
-    appSvc -->|"інтерфейс репозиторію, DI"| snapRepo
-    appSvc -->|"реєстрація події в межах транзакції"| outbox
-    appSvc -->|"межі транзакції"| uow
-    appSvc -->|"читання та інвалідація"| cacheClient
-    appSvc -.->|"декорування виклику"| telemetry
-
-    taskRepo -->|"SQL / TCP 5432"| dbOut
-    budgetRepo -->|"SQL / TCP 5432"| dbOut
-    snapRepo -->|"SQL / TCP 5432"| dbOut
-    outbox -->|"SQL / TCP 5432"| dbOut
-    cacheClient -->|"RESP / TCP 6379"| cacheOut
-    queueIn -->|"повідомлення задачі"| appSvc
+    UpdateLayoutConfig($c4ShapeInRow="4", $c4BoundaryInRow="1")
 ```
 
 **Опис компонентів**
@@ -158,24 +196,26 @@ graph TB
 | RateLimitGuard | Inbound | Обмеження частоти запитів за алгоритмом Token Bucket із лічильниками в Redis. Реалізує SRS-NFR-SEC-03. |
 | AuthGuard | Inbound | Перевірка підпису HS256 та строку дії access-токена, формування контексту користувача. Реалізує SRS-NFR-SEC-01. |
 | OwnershipGuard | Inbound | Перевірка належності запитуваного ресурсу поточному користувачу до виконання бізнес-логіки. Реалізує SRS-NFR-SEC-04, закриває клас вразливостей BOLA/IDOR. |
-| RiskRequestSchema / RiskResponseSchema | Inbound | Валідація вхідних даних за явним переліком полів, що блокує масове присвоєння. Реалізує SRS-NFR-SEC-05. |
+| RiskSchemas | Inbound | Валідація вхідних даних за явним переліком полів, що блокує масове присвоєння. Реалізує SRS-NFR-SEC-05. |
 | GlobalErrorHandler | Inbound | Єдина точка перетворення доменних винятків у відповіді формату RFC 7807 без розкриття внутрішніх деталей. |
 | RiskApplicationService | Application | Оркестратор сценарію: отримує дані через інтерфейси репозиторіїв, викликає доменні служби, записує знімок і подію, інвалідує кеш. Не містить правил розрахунку. |
-| RiskCalculator | Core | Обчислення індексу ризику та класифікація за рівнями. Реалізує SRS-FUN-11 – SRS-FUN-14. Не має залежностей від ORM та фреймворку. |
-| PaceCalibrator | Core | Обчислення коефіцієнта темпу з медіаною, згладжуванням і обмеженням діапазону. Реалізує SRS-FUN-15 – SRS-FUN-17. |
+| RiskCalculator | Core | Обчислення індексу ризику та класифікація за рівнями. Реалізує SRS-FUN-11 — SRS-FUN-14. Не має залежностей від ORM та фреймворку. |
+| PaceCalibrator | Core | Обчислення коефіцієнта темпу з медіаною, згладжуванням і обмеженням діапазону. Реалізує SRS-FUN-15 — SRS-FUN-17. |
 | TimeBudgetCalculator | Core | Обчислення фонду доступного часу на інтервалі з урахуванням винятків. Реалізує SRS-FUN-10. |
 | SchedulePlanner | Core | Розподіл залишкової трудомісткості за днями горизонту планування. Реалізує SRS-FUN-18. |
-| RiskThresholdPolicy | Core | Винесена стратегія порогових значень класифікації, що дозволяє змінювати політику без модифікації калькулятора (Open/Closed Principle). |
-| TaskRepository, TimeBudgetRepository, RiskSnapshotRepository | Outbound | Реалізації інтерфейсів доступу до даних, оголошених у доменному шарі; напрямок залежності інвертовано згідно з Dependency Inversion Principle. |
+| RiskThresholdPolicy | Core | Винесена стратегія порогових значень класифікації, що дозволяє змінювати політику без модифікації калькулятора. |
+| TaskRepository, TimeBudgetRepository, RiskSnapshotRepository | Outbound | Реалізації інтерфейсів доступу до даних, оголошених у доменному шарі; напрямок залежності інвертовано згідно з принципом Dependency Inversion. |
 | OutboxWriter | Outbound | Запис події перерахунку в таблицю Outbox у межах транзакції зміни стану. Реалізує SRS-FUN-19. |
 | UnitOfWork | Outbound | Керування межами транзакції та атомарністю операцій запису. |
 | RiskCacheClient | Outbound | Читання обчислених індексів із кешу та його інвалідація при зміні стану. Реалізує SRS-NFR-PERF-04. |
 | TelemetryDecorator | Наскрізний | Трасування викликів та експорт метрик без змішування з бізнес-логікою. Реалізує SRS-NFR-OBS-01. |
 
-Контролери не мають прямих залежностей від репозиторіїв: доступ до даних виконується
-виключно через `RiskApplicationService`. Доменні служби залежать від абстракцій
-репозиторіїв, оголошених у шарі ядра, а конкретні реалізації впроваджуються через
-механізм Dependency Injection, що забезпечує тестованість ядра без розгорнутої бази даних.
+**Контроль дотримання шарів.** Контролери не мають прямих зв'язків із репозиторіями:
+на діаграмі відсутнє ребро `RiskController → TaskRepository`, доступ до даних
+виконується виключно через `RiskApplicationService`. Доменні служби залежать
+від абстракцій репозиторіїв, оголошених у шарі ядра, а конкретні реалізації
+впроваджуються механізмом Dependency Injection, що забезпечує тестованість ядра
+без розгорнутої бази даних і є передумовою досягнення покриття 85 % за SRS-NFR-MNT-01.
 
 ## 2.3. Документування архітектурних рішень (ADR)
 
