@@ -206,7 +206,7 @@ Scheduler і контур Observability.
 | `docs/srs.md` | Специфікація вимог за ISO/IEC/IEEE 29148 |
 | `docs/adr/` | Каталог архітектурних рішень |
 | `docs/adr/0001-choice-of-technology.md` | Перше затверджене рішення |
-| `docs/2_design.md` | Підрозділи 2.1–2.3 із кодом Mermaid у тегах ```` ```mermaid ```` |
+| `docs/2_design.md` | Підрозділи 2.1–2.3 із кодом Mermaid у блоках розмітки `mermaid` |
 
 **Наскрізне трасування.** У таблицях під діаграмами C4 проставлено відносні
 гіперпосилання на пункти вимог (`./srs.md#2-functional-requirements`) та на
