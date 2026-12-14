@@ -1,0 +1,483 @@
+openapi: 3.0.3
+
+info:
+  title: StudyRisk API
+  description: >-
+    Контракт взаємодії між контейнерами Web SPA та API Application системи адаптивного
+    планування навчального навантаження. Реалізує вимоги SRS-FUN-04, SRS-FUN-06,
+    SRS-FUN-07, SRS-FUN-11, SRS-FUN-12 та SRS-FUN-18.
+  version: 1.0.0
+
+servers:
+  - url: https://localhost/api/v1
+    description: Локальне середовище розгортання
+
+tags:
+  - name: tasks
+    description: Операції над навчальними завданнями
+  - name: risk
+    description: Отримання результатів оцінювання ризику
+  - name: plan
+    description: Адаптивний план робіт
+
+paths:
+  /tasks:
+    get:
+      tags: [tasks]
+      summary: Отримати перелік завдань користувача
+      operationId: listTasks
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: course_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: risk_level
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/RiskLevel'
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Сторінка переліку завдань
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskPage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+    post:
+      tags: [tasks]
+      summary: Створити завдання
+      operationId: createTask
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaskCreateRequest'
+      responses:
+        '201':
+          description: Завдання створено
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /tasks/{task_id}/progress:
+    post:
+      tags: [tasks]
+      summary: Зареєструвати прогрес виконання завдання
+      description: >-
+        Операція виконується з оптимістичним блокуванням. Клієнт передає відому версію
+        запису у полі `version`; за розбіжності повертається 409 Conflict (SRS-FUN-07).
+      operationId: registerProgress
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/TaskId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProgressRequest'
+      responses:
+        '200':
+          description: Прогрес зареєстровано, перерахунок поставлено в чергу
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Версія запису застаріла, оновлення відхилено
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /tasks/{task_id}/risk:
+    get:
+      tags: [risk]
+      summary: Отримати поточний індекс ризику зриву терміну
+      operationId: getTaskRisk
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/TaskId'
+      responses:
+        '200':
+          description: Актуальний знімок розрахунку ризику
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RiskSnapshot'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+  /plan:
+    get:
+      tags: [plan]
+      summary: Отримати адаптивний план робіт на горизонт планування
+      operationId: getPlan
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: horizon_days
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 60
+            default: 14
+      responses:
+        '200':
+          description: Розподіл годин за днями горизонту планування
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlanResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
+
+components:
+
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Підписаний HS256 access-токен зі строком дії 15 хвилин (SRS-NFR-SEC-01)
+
+  parameters:
+    TaskId:
+      name: task_id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+  schemas:
+
+    RiskLevel:
+      type: string
+      enum: [low, medium, high, critical]
+
+    TaskType:
+      type: string
+      enum: [lab, coursework, exam, test, project]
+
+    TaskStatus:
+      type: string
+      enum: [planned, in_progress, done, archived]
+
+    TaskCreateRequest:
+      type: object
+      additionalProperties: false
+      required: [course_id, title, task_type, estimate_hours, deadline_at]
+      properties:
+        course_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          minLength: 3
+          maxLength: 200
+        task_type:
+          $ref: '#/components/schemas/TaskType'
+        estimate_hours:
+          type: number
+          format: double
+          minimum: 0.25
+          maximum: 500
+          description: Початкова оцінка трудомісткості в годинах
+        deadline_at:
+          type: string
+          format: date-time
+          description: Дата та час терміну у форматі ISO 8601 з часовим поясом
+
+    ProgressRequest:
+      type: object
+      additionalProperties: false
+      required: [spent_hours, version]
+      properties:
+        spent_hours:
+          type: number
+          format: double
+          minimum: 0
+          maximum: 24
+          description: Обсяг витраченого часу з моменту попереднього запису
+        progress_percent:
+          type: integer
+          minimum: 0
+          maximum: 100
+        version:
+          type: integer
+          minimum: 0
+          description: Відома клієнту версія запису для оптимістичного блокування
+        note:
+          type: string
+          maxLength: 500
+
+    TaskResponse:
+      type: object
+      required: [id, course_id, title, task_type, status, estimate_hours, spent_hours, deadline_at, version]
+      properties:
+        id:
+          type: string
+          format: uuid
+        course_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        task_type:
+          $ref: '#/components/schemas/TaskType'
+        status:
+          $ref: '#/components/schemas/TaskStatus'
+        estimate_hours:
+          type: number
+          format: double
+        spent_hours:
+          type: number
+          format: double
+        progress_percent:
+          type: integer
+        deadline_at:
+          type: string
+          format: date-time
+        risk_level:
+          $ref: '#/components/schemas/RiskLevel'
+        risk_index:
+          type: number
+          format: double
+          nullable: true
+        version:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    TaskPage:
+      type: object
+      required: [items, page, limit, total]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/TaskResponse'
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+
+    RiskSnapshot:
+      type: object
+      required: [task_id, computed_at, risk_index, risk_level, remaining_hours, available_hours, pace_factor, is_overdue]
+      properties:
+        task_id:
+          type: string
+          format: uuid
+        computed_at:
+          type: string
+          format: date-time
+        risk_index:
+          type: number
+          format: double
+          nullable: true
+          description: Відношення скоригованої залишкової трудомісткості до фонду часу; null для прострочених завдань
+        risk_level:
+          $ref: '#/components/schemas/RiskLevel'
+        remaining_hours:
+          type: number
+          format: double
+        available_hours:
+          type: number
+          format: double
+        pace_factor:
+          type: number
+          format: double
+          minimum: 0.5
+          maximum: 3.0
+        is_overdue:
+          type: boolean
+        debt_hours:
+          type: number
+          format: double
+          description: Обсяг невиконаних годин для прострочених завдань
+
+    PlanDay:
+      type: object
+      required: [date, available_hours, allocations]
+      properties:
+        date:
+          type: string
+          format: date
+        available_hours:
+          type: number
+          format: double
+        allocations:
+          type: array
+          items:
+            type: object
+            required: [task_id, title, hours]
+            properties:
+              task_id:
+                type: string
+                format: uuid
+              title:
+                type: string
+              hours:
+                type: number
+                format: double
+
+    PlanResponse:
+      type: object
+      required: [horizon_days, generated_at, days, unallocated_hours]
+      properties:
+        horizon_days:
+          type: integer
+        generated_at:
+          type: string
+          format: date-time
+        days:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlanDay'
+        unallocated_hours:
+          type: number
+          format: double
+          description: Обсяг годин, який не вдалося розмістити в межах фонду часу
+
+    Problem:
+      type: object
+      description: Формат помилки згідно з RFC 7807
+      required: [type, title, status]
+      properties:
+        type:
+          type: string
+          format: uri
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        instance:
+          type: string
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field:
+                type: string
+              message:
+                type: string
+
+  responses:
+
+    BadRequest:
+      description: Некоректний запит
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+
+    Unauthorized:
+      description: Токен відсутній, недійсний або прострочений
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+
+    Forbidden:
+      description: Ресурс не належить поточному користувачу
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+
+    NotFound:
+      description: Ресурс не знайдено
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+
+    ValidationError:
+      description: Помилка валідації полів запиту
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+
+    TooManyRequests:
+      description: Перевищено ліміт частоти запитів (60 запитів за хвилину)
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+          description: Кількість секунд до відновлення обслуговування
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
