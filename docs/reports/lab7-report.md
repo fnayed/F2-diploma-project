@@ -12,6 +12,8 @@
 **Гілка:** `feature/chapter2-final` · **Pull Request:** #5 ·
 **Максимальний бал:** 8
 
+**Git:** `docs/2_design.md` (2.8-2.11) · `docs/uml/` · `.github/workflows/docs-linter.yml` · PR #5
+
 ---
 
 ## Склад документа: де шукати кожне завдання

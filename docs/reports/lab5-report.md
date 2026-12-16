@@ -12,6 +12,8 @@
 **Гілка:** `feature/chapter2-architecture` · **Pull Request:** #4 ·
 **Максимальний бал:** 8
 
+**Git:** `docs/srs.md` · `docs/adr/0001-choice-of-technology.md` · `docs/2_design.md` (2.1-2.3) · PR #4
+
 ---
 
 ## Склад документа: де шукати кожне завдання
