@@ -450,6 +450,1658 @@
                                                         "target":  {
                                                                        "$ref":  "AAAAAAGSR000000000107"
                                                                    }
+                                                    },
+                                                    {
+                                                        "_type":  "UMLUseCaseDiagram",
+                                                        "_id":  "AAAAAAGSR000000000501",
+                                                        "_parent":  {
+                                                                        "$ref":  "AAAAAAGSR000000000002"
+                                                                    },
+                                                        "name":  "StudyRisk Use Case Diagram",
+                                                        "defaultDiagram":  true,
+                                                        "ownedViews":  [
+                                                                           {
+                                                                               "_type":  "UMLActorView",
+                                                                               "_id":  "AAAAAAGSR000000000502",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000101"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "UMLNameCompartmentView",
+                                                                                                    "_id":  "AAAAAAGSR000000000503",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000502"
+                                                                                                                },
+                                                                                                    "model":  {
+                                                                                                                  "$ref":  "AAAAAAGSR000000000101"
+                                                                                                              },
+                                                                                                    "subViews":  [
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000504",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000503"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "Студент"
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000505",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000503"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000506",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000503"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "left":  40,
+                                                                                                    "top":  200,
+                                                                                                    "width":  40,
+                                                                                                    "height":  25
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "left":  40,
+                                                                               "top":  200,
+                                                                               "width":  40,
+                                                                               "height":  60
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLActorView",
+                                                                               "_id":  "AAAAAAGSR000000000507",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000102"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "UMLNameCompartmentView",
+                                                                                                    "_id":  "AAAAAAGSR000000000508",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000507"
+                                                                                                                },
+                                                                                                    "model":  {
+                                                                                                                  "$ref":  "AAAAAAGSR000000000102"
+                                                                                                              },
+                                                                                                    "subViews":  [
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000509",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000508"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "Планувальник Celery Beat"
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000510",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000508"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000511",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000508"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "left":  40,
+                                                                                                    "top":  560,
+                                                                                                    "width":  40,
+                                                                                                    "height":  25
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "left":  40,
+                                                                               "top":  560,
+                                                                               "width":  40,
+                                                                               "height":  60
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLActorView",
+                                                                               "_id":  "AAAAAAGSR000000000512",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000103"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "UMLNameCompartmentView",
+                                                                                                    "_id":  "AAAAAAGSR000000000513",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000512"
+                                                                                                                },
+                                                                                                    "model":  {
+                                                                                                                  "$ref":  "AAAAAAGSR000000000103"
+                                                                                                              },
+                                                                                                    "subViews":  [
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000514",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000513"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "Поштовий шлюз SMTP"
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000515",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000513"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000516",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000513"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "left":  980,
+                                                                                                    "top":  300,
+                                                                                                    "width":  40,
+                                                                                                    "height":  25
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "left":  980,
+                                                                               "top":  300,
+                                                                               "width":  40,
+                                                                               "height":  60
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLActorView",
+                                                                               "_id":  "AAAAAAGSR000000000517",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000104"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "UMLNameCompartmentView",
+                                                                                                    "_id":  "AAAAAAGSR000000000518",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000517"
+                                                                                                                },
+                                                                                                    "model":  {
+                                                                                                                  "$ref":  "AAAAAAGSR000000000104"
+                                                                                                              },
+                                                                                                    "subViews":  [
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000519",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000518"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "Служба точного часу"
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000520",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000518"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000521",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000518"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "left":  980,
+                                                                                                    "top":  600,
+                                                                                                    "width":  40,
+                                                                                                    "height":  25
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "left":  980,
+                                                                               "top":  600,
+                                                                               "width":  40,
+                                                                               "height":  60
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLUseCaseView",
+                                                                               "_id":  "AAAAAAGSR000000000522",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000105"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "UMLNameCompartmentView",
+                                                                                                    "_id":  "AAAAAAGSR000000000523",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000522"
+                                                                                                                },
+                                                                                                    "model":  {
+                                                                                                                  "$ref":  "AAAAAAGSR000000000105"
+                                                                                                              },
+                                                                                                    "subViews":  [
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000524",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000523"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "UC-01 Зареєструвати прогрес виконання завдання"
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000525",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000523"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000526",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000523"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "left":  250,
+                                                                                                    "top":  320,
+                                                                                                    "width":  250,
+                                                                                                    "height":  25
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "left":  250,
+                                                                               "top":  320,
+                                                                               "width":  250,
+                                                                               "height":  50
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLUseCaseView",
+                                                                               "_id":  "AAAAAAGSR000000000527",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000106"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "UMLNameCompartmentView",
+                                                                                                    "_id":  "AAAAAAGSR000000000528",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000527"
+                                                                                                                },
+                                                                                                    "model":  {
+                                                                                                                  "$ref":  "AAAAAAGSR000000000106"
+                                                                                                              },
+                                                                                                    "subViews":  [
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000529",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000528"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "UC-02 Отримати адаптивний план робіт"
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000530",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000528"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000531",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000528"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "left":  250,
+                                                                                                    "top":  410,
+                                                                                                    "width":  250,
+                                                                                                    "height":  25
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "left":  250,
+                                                                               "top":  410,
+                                                                               "width":  250,
+                                                                               "height":  50
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLUseCaseView",
+                                                                               "_id":  "AAAAAAGSR000000000532",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000107"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "UMLNameCompartmentView",
+                                                                                                    "_id":  "AAAAAAGSR000000000533",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000532"
+                                                                                                                },
+                                                                                                    "model":  {
+                                                                                                                  "$ref":  "AAAAAAGSR000000000107"
+                                                                                                              },
+                                                                                                    "subViews":  [
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000534",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000533"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "UC-03 Керувати портфелем завдань"
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000535",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000533"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000536",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000533"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "left":  270,
+                                                                                                    "top":  110,
+                                                                                                    "width":  220,
+                                                                                                    "height":  25
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "left":  270,
+                                                                               "top":  110,
+                                                                               "width":  220,
+                                                                               "height":  50
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLUseCaseView",
+                                                                               "_id":  "AAAAAAGSR000000000537",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000108"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "UMLNameCompartmentView",
+                                                                                                    "_id":  "AAAAAAGSR000000000538",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000537"
+                                                                                                                },
+                                                                                                    "model":  {
+                                                                                                                  "$ref":  "AAAAAAGSR000000000108"
+                                                                                                              },
+                                                                                                    "subViews":  [
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000539",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000538"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "UC-04 Налаштувати профіль доступного часу"
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000540",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000538"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000541",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000538"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "left":  250,
+                                                                                                    "top":  500,
+                                                                                                    "width":  250,
+                                                                                                    "height":  25
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "left":  250,
+                                                                               "top":  500,
+                                                                               "width":  250,
+                                                                               "height":  50
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLUseCaseView",
+                                                                               "_id":  "AAAAAAGSR000000000542",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000109"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "UMLNameCompartmentView",
+                                                                                                    "_id":  "AAAAAAGSR000000000543",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000542"
+                                                                                                                },
+                                                                                                    "model":  {
+                                                                                                                  "$ref":  "AAAAAAGSR000000000109"
+                                                                                                              },
+                                                                                                    "subViews":  [
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000544",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000543"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "UC-05 Ініціювати періодичний перерахунок"
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000545",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000543"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000546",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000543"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "left":  250,
+                                                                                                    "top":  590,
+                                                                                                    "width":  250,
+                                                                                                    "height":  25
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "left":  250,
+                                                                               "top":  590,
+                                                                               "width":  250,
+                                                                               "height":  50
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLUseCaseView",
+                                                                               "_id":  "AAAAAAGSR000000000547",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000110"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "UMLNameCompartmentView",
+                                                                                                    "_id":  "AAAAAAGSR000000000548",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000547"
+                                                                                                                },
+                                                                                                    "model":  {
+                                                                                                                  "$ref":  "AAAAAAGSR000000000110"
+                                                                                                              },
+                                                                                                    "subViews":  [
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000549",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000548"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "UC-06 Обчислити індекс ризику"
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000550",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000548"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000551",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000548"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "left":  620,
+                                                                                                    "top":  455,
+                                                                                                    "width":  220,
+                                                                                                    "height":  25
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "left":  620,
+                                                                               "top":  455,
+                                                                               "width":  220,
+                                                                               "height":  50
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLUseCaseView",
+                                                                               "_id":  "AAAAAAGSR000000000552",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000111"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "UMLNameCompartmentView",
+                                                                                                    "_id":  "AAAAAAGSR000000000553",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000552"
+                                                                                                                },
+                                                                                                    "model":  {
+                                                                                                                  "$ref":  "AAAAAAGSR000000000111"
+                                                                                                              },
+                                                                                                    "subViews":  [
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000554",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000553"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "UC-07 Надіслати сповіщення про критичний термін"
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000555",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000553"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000556",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000553"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "left":  620,
+                                                                                                    "top":  300,
+                                                                                                    "width":  240,
+                                                                                                    "height":  25
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "left":  620,
+                                                                               "top":  300,
+                                                                               "width":  240,
+                                                                               "height":  50
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLUseCaseView",
+                                                                               "_id":  "AAAAAAGSR000000000557",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000112"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "UMLNameCompartmentView",
+                                                                                                    "_id":  "AAAAAAGSR000000000558",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000557"
+                                                                                                                },
+                                                                                                    "model":  {
+                                                                                                                  "$ref":  "AAAAAAGSR000000000112"
+                                                                                                              },
+                                                                                                    "subViews":  [
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000559",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000558"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "Створити завдання"
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000560",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000558"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000561",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000558"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "left":  200,
+                                                                                                    "top":  210,
+                                                                                                    "width":  150,
+                                                                                                    "height":  25
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "left":  200,
+                                                                               "top":  210,
+                                                                               "width":  150,
+                                                                               "height":  45
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLUseCaseView",
+                                                                               "_id":  "AAAAAAGSR000000000562",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000113"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "UMLNameCompartmentView",
+                                                                                                    "_id":  "AAAAAAGSR000000000563",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000562"
+                                                                                                                },
+                                                                                                    "model":  {
+                                                                                                                  "$ref":  "AAAAAAGSR000000000113"
+                                                                                                              },
+                                                                                                    "subViews":  [
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000564",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000563"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "Редагувати завдання"
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000565",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000563"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000566",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000563"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "left":  370,
+                                                                                                    "top":  210,
+                                                                                                    "width":  150,
+                                                                                                    "height":  25
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "left":  370,
+                                                                               "top":  210,
+                                                                               "width":  150,
+                                                                               "height":  45
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLUseCaseView",
+                                                                               "_id":  "AAAAAAGSR000000000567",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000114"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "UMLNameCompartmentView",
+                                                                                                    "_id":  "AAAAAAGSR000000000568",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000567"
+                                                                                                                },
+                                                                                                    "model":  {
+                                                                                                                  "$ref":  "AAAAAAGSR000000000114"
+                                                                                                              },
+                                                                                                    "subViews":  [
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000569",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000568"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "Видалити завдання"
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000570",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000568"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     },
+                                                                                                                     {
+                                                                                                                         "_type":  "LabelView",
+                                                                                                                         "_id":  "AAAAAAGSR000000000571",
+                                                                                                                         "_parent":  {
+                                                                                                                                         "$ref":  "AAAAAAGSR000000000568"
+                                                                                                                                     },
+                                                                                                                         "font":  "Arial;13;0",
+                                                                                                                         "horizontalAlignment":  1,
+                                                                                                                         "verticalAlignment":  5,
+                                                                                                                         "text":  "",
+                                                                                                                         "visible":  false
+                                                                                                                     }
+                                                                                                                 ],
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "left":  540,
+                                                                                                    "top":  210,
+                                                                                                    "width":  150,
+                                                                                                    "height":  25
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "left":  540,
+                                                                               "top":  210,
+                                                                               "width":  150,
+                                                                               "height":  45
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLAssociationView",
+                                                                               "_id":  "AAAAAAGSR000000000572",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000115"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000573",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000572"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000574",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000572"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "head":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000522"
+                                                                                        },
+                                                                               "tail":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000502"
+                                                                                        },
+                                                                               "lineStyle":  1,
+                                                                               "points":  "0:0;0:0"
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLAssociationView",
+                                                                               "_id":  "AAAAAAGSR000000000575",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000118"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000576",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000575"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000577",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000575"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "head":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000527"
+                                                                                        },
+                                                                               "tail":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000502"
+                                                                                        },
+                                                                               "lineStyle":  1,
+                                                                               "points":  "0:0;0:0"
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLAssociationView",
+                                                                               "_id":  "AAAAAAGSR000000000578",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000121"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000579",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000578"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000580",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000578"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "head":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000532"
+                                                                                        },
+                                                                               "tail":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000502"
+                                                                                        },
+                                                                               "lineStyle":  1,
+                                                                               "points":  "0:0;0:0"
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLAssociationView",
+                                                                               "_id":  "AAAAAAGSR000000000581",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000124"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000582",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000581"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000583",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000581"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "head":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000537"
+                                                                                        },
+                                                                               "tail":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000502"
+                                                                                        },
+                                                                               "lineStyle":  1,
+                                                                               "points":  "0:0;0:0"
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLAssociationView",
+                                                                               "_id":  "AAAAAAGSR000000000584",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000127"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000585",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000584"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000586",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000584"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "head":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000542"
+                                                                                        },
+                                                                               "tail":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000507"
+                                                                                        },
+                                                                               "lineStyle":  1,
+                                                                               "points":  "0:0;0:0"
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLAssociationView",
+                                                                               "_id":  "AAAAAAGSR000000000587",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000130"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000588",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000587"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000589",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000587"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "head":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000512"
+                                                                                        },
+                                                                               "tail":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000552"
+                                                                                        },
+                                                                               "lineStyle":  1,
+                                                                               "points":  "0:0;0:0"
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLAssociationView",
+                                                                               "_id":  "AAAAAAGSR000000000590",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000133"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000591",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000590"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000592",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000590"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "head":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000517"
+                                                                                        },
+                                                                               "tail":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000547"
+                                                                                        },
+                                                                               "lineStyle":  1,
+                                                                               "points":  "0:0;0:0"
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLIncludeView",
+                                                                               "_id":  "AAAAAAGSR000000000593",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000136"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000594",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000593"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000595",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000593"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "head":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000547"
+                                                                                        },
+                                                                               "tail":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000522"
+                                                                                        },
+                                                                               "lineStyle":  1,
+                                                                               "points":  "0:0;0:0"
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLIncludeView",
+                                                                               "_id":  "AAAAAAGSR000000000596",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000137"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000597",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000596"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000598",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000596"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "head":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000547"
+                                                                                        },
+                                                                               "tail":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000527"
+                                                                                        },
+                                                                               "lineStyle":  1,
+                                                                               "points":  "0:0;0:0"
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLIncludeView",
+                                                                               "_id":  "AAAAAAGSR000000000599",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000138"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000600",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000599"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000601",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000599"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "head":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000547"
+                                                                                        },
+                                                                               "tail":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000542"
+                                                                                        },
+                                                                               "lineStyle":  1,
+                                                                               "points":  "0:0;0:0"
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLExtendView",
+                                                                               "_id":  "AAAAAAGSR000000000602",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000139"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000603",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000602"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000604",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000602"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "head":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000522"
+                                                                                        },
+                                                                               "tail":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000552"
+                                                                                        },
+                                                                               "lineStyle":  1,
+                                                                               "points":  "0:0;0:0"
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLExtendView",
+                                                                               "_id":  "AAAAAAGSR000000000605",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000140"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000606",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000605"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000607",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000605"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "head":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000542"
+                                                                                        },
+                                                                               "tail":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000552"
+                                                                                        },
+                                                                               "lineStyle":  1,
+                                                                               "points":  "0:0;0:0"
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLGeneralizationView",
+                                                                               "_id":  "AAAAAAGSR000000000608",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000141"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000609",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000608"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000610",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000608"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "head":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000532"
+                                                                                        },
+                                                                               "tail":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000557"
+                                                                                        },
+                                                                               "lineStyle":  1,
+                                                                               "points":  "0:0;0:0"
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLGeneralizationView",
+                                                                               "_id":  "AAAAAAGSR000000000611",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000142"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000612",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000611"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000613",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000611"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "head":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000532"
+                                                                                        },
+                                                                               "tail":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000562"
+                                                                                        },
+                                                                               "lineStyle":  1,
+                                                                               "points":  "0:0;0:0"
+                                                                           },
+                                                                           {
+                                                                               "_type":  "UMLGeneralizationView",
+                                                                               "_id":  "AAAAAAGSR000000000614",
+                                                                               "_parent":  {
+                                                                                               "$ref":  "AAAAAAGSR000000000501"
+                                                                                           },
+                                                                               "model":  {
+                                                                                             "$ref":  "AAAAAAGSR000000000143"
+                                                                                         },
+                                                                               "subViews":  [
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000615",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000614"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                },
+                                                                                                {
+                                                                                                    "_type":  "LabelView",
+                                                                                                    "_id":  "AAAAAAGSR000000000616",
+                                                                                                    "_parent":  {
+                                                                                                                    "$ref":  "AAAAAAGSR000000000614"
+                                                                                                                },
+                                                                                                    "font":  "Arial;13;0",
+                                                                                                    "horizontalAlignment":  1,
+                                                                                                    "verticalAlignment":  5,
+                                                                                                    "text":  "",
+                                                                                                    "visible":  false
+                                                                                                }
+                                                                                            ],
+                                                                               "font":  "Arial;13;0",
+                                                                               "head":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000532"
+                                                                                        },
+                                                                               "tail":  {
+                                                                                            "$ref":  "AAAAAAGSR000000000567"
+                                                                                        },
+                                                                               "lineStyle":  1,
+                                                                               "points":  "0:0;0:0"
+                                                                           }
+                                                                       ]
                                                     }
                                                 ]
                           }
