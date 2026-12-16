@@ -1,0 +1,62 @@
+name: Docs Quality Gate
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '.markdownlint.json'
+      - '.github/workflows/docs-linter.yml'
+  push:
+    branches: [main]
+
+jobs:
+  markdownlint:
+    name: Markdown lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run markdownlint
+        uses: DavidAnson/markdownlint-cli2-action@v16
+        with:
+          globs: 'docs/**/*.md'
+          config: '.markdownlint.json'
+
+  openapi:
+    name: OpenAPI contract validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Validate OpenAPI specification
+        run: npx --yes @redocly/cli@latest lint docs/api/openapi.yaml --skip-rule=no-empty-servers
+
+  links:
+    name: Relative links check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify cross-references between documents
+        run: |
+          set -e
+          status=0
+          while IFS= read -r file; do
+            dir=$(dirname "$file")
+            grep -oE '\]\(\.{1,2}/[^)#]+' "$file" | sed 's/^](//' | while read -r target; do
+              if [ ! -e "$dir/$target" ]; then
+                echo "::error file=$file::broken relative link -> $target"
+                exit 1
+              fi
+            done || status=1
+          done < <(find docs -name '*.md')
+          exit $status
